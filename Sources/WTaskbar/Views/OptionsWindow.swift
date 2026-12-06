@@ -119,6 +119,8 @@ final class OptionsWindow: NSObject, NSWindowDelegate {
                                           Settings.currentDesktopOnly) { Settings.currentDesktopOnly = $0 })
         stack.addArrangedSubview(row(L.t("Щелчок по активной программе:", "Clicking the active app:"),
                                      popup(ActiveClick.allCases, Settings.activeClick, \.title) { Settings.activeClick = $0 }))
+        stack.addArrangedSubview(row(L.t("Щелчок колёсиком по кнопке:", "Middle-clicking a taskbar button:"),
+                                     popup(MiddleClickAction.allCases, Settings.middleClick, \.title) { Settings.middleClick = $0 }))
 
         stack.addArrangedSubview(header(L.t("Кнопки и область уведомлений", "Buttons and notification area")))
         stack.addArrangedSubview(modern(row(L.t("Поиск:", "Search:"),
@@ -320,6 +322,15 @@ extension ActiveClick {
         case .hide: L.t("Скрыть программу", "Hide the app")
         case .minimize: L.t("Свернуть окно", "Minimize the window")
         case .nothing: L.t("Ничего не делать", "Do nothing")
+        }
+    }
+}
+
+extension MiddleClickAction {
+    var title: String {
+        switch self {
+        case .newWindow: L.t("Открыть новое окно", "Open a new window")
+        case .closeWindow: L.t("Закрыть окно", "Close the window")
         }
     }
 }

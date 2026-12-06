@@ -26,7 +26,9 @@ layout indicator, clock with a calendar flyout and the “show desktop” strip.
   button the app's windows take turns.
 - **Jump list (right-click):** the app's windows, pin / unpin, show in Finder, hide, quit, close the window (or all of the group's windows).
 - **Virtual desktops:** only the current desktop's windows get buttons, as in Windows 10 (can be turned off). The buttons switch as soon as you swipe or press Control-Left / Control-Right, without waiting for the macOS animation.
-- **Shift-click** or **middle-click** a button to open another window of that app; several running copies of one app share a single button. A grouped button with several windows shows a list to pick from.
+- **Shift-click** or, by default, **middle-click** a button to open another window of that app.
+  Middle-click can instead close its window (or all windows on a grouped button). Several running
+  copies of one app share a single button; a grouped button with several windows shows a list to pick from.
 - **Windows-style font:** Tahoma, which ships with macOS (Segoe UI is used instead if you have installed it yourself). Can be switched back to the macOS system font in Taskbar settings.
 - **Start menu** (click or ⌃Esc): alphabetical list of installed apps, type to search, Enter to
   launch, pinned tiles, Documents / Pictures / Settings, lock, sign out, sleep, restart, shut down.
@@ -60,6 +62,7 @@ Right-click the taskbar → **Taskbar settings…**, modeled after the Windows 1
 - combine taskbar buttons: *always, hide labels* / *when taskbar is full* / *never* — without
   combining, every window gets its own labeled button; labeled button width;
 - what clicking the active app does: minimize the window (default) / hide the app / nothing;
+- middle-click: open a new window (default) / close the window (or the group's windows);
 - search: hidden / icon / box; Task View button, keyboard layout indicator, date, seconds,
   “show desktop” strip;
 - multiple displays: taskbar on all displays, buttons on all taskbars / main taskbar and the one

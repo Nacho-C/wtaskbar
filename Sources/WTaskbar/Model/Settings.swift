@@ -31,6 +31,10 @@ enum ActiveClick: String, CaseIterable {
     case hide, minimize, nothing
 }
 
+enum MiddleClickAction: String, CaseIterable {
+    case newWindow, closeWindow
+}
+
 /// Настройки панели. Любое изменение рассылает `Settings.changed`.
 enum Settings {
     static let changed = Notification.Name("WTaskbarSettingsChanged")
@@ -85,6 +89,11 @@ enum Settings {
         // Как в Windows: повторный щелчок сворачивает окно, остальные окна программы остаются.
         get { choice("activeClick", default: .minimize) }
         set { store(newValue.rawValue, "activeClick") }
+    }
+
+    static var middleClick: MiddleClickAction {
+        get { choice("middleClick", default: .newWindow) }
+        set { store(newValue.rawValue, "middleClick") }
     }
 
     // MARK: Кнопки и область уведомлений
