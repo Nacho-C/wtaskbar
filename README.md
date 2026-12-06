@@ -60,7 +60,7 @@ Right-click the taskbar → **Taskbar settings…**, modeled after the Windows 1
 - keep maximized windows above the taskbar (needs Accessibility: macOS doesn't know about the
   taskbar, so WTaskbar trims windows whose bottom edge lands under it);
 - automatically hide the taskbar, small taskbar buttons;
-- taskbar compactness: decrease the gaps between icons and the top/bottom padding;
+- taskbar compactness: decrease gaps and label-button padding, as well as the top/bottom padding;
 - combine taskbar buttons: *always, hide labels* / *when taskbar is full* / *never* — without
   combining, every window gets its own labeled button; labeled button width;
 - what clicking the active app does: minimize the window (default) / hide the app / nothing;
