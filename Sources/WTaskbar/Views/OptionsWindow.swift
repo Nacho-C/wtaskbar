@@ -95,6 +95,22 @@ final class OptionsWindow: NSObject, NSWindowDelegate {
                                           Settings.autoHide) { Settings.autoHide = $0 })
         stack.addArrangedSubview(modern(checkbox(L.t("Использовать маленькие кнопки панели задач", "Use small taskbar buttons"),
                                                  Settings.smallButtons) { Settings.smallButtons = $0 }))
+        let compactnessLabel = NSTextField(labelWithString: "")
+        let compactnessSlider = NSSlider(value: Settings.taskbarCompactness, minValue: 0, maxValue: 100,
+                                         target: nil, action: nil)
+        compactnessSlider.numberOfTickMarks = 11
+        compactnessSlider.allowsTickMarkValuesOnly = true
+        compactnessSlider.widthAnchor.constraint(equalToConstant: 180).isActive = true
+        func showCompactness() { compactnessLabel.stringValue = "\(Int(compactnessSlider.doubleValue)) %" }
+        showCompactness()
+        bind(compactnessSlider) {
+            Settings.taskbarCompactness = compactnessSlider.doubleValue
+            showCompactness()
+        }
+        stack.addArrangedSubview(row(L.t("Компактность панели:", "Taskbar compactness:"),
+                                     compactnessSlider, compactnessLabel))
+        stack.addArrangedSubview(note(L.t("0 % — интервалы и отступы темы по умолчанию; 100 % — минимальные.",
+                                          "0% keeps the theme defaults; 100% uses the smallest gaps and padding.")))
         stack.addArrangedSubview(row(L.t("Группировать кнопки на панели задач:", "Combine taskbar buttons:"),
                                      popup(CombineMode.allCases, Settings.combine, \.title) { [weak self] in
                                          Settings.combine = $0

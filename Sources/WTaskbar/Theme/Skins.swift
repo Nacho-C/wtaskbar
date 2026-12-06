@@ -52,6 +52,11 @@ extension Skin {
     /// Значок в области уведомлений (громкость): в Windows 10 шире, в XP и Vista плотнее.
     var trayIconWidth: CGFloat { isModern ? 32 : 22 }
 
+    func compactedDimension(_ size: CGFloat) -> CGFloat {
+        let reduction = CGFloat(Settings.taskbarCompactness) / 100
+        return size - max(0, size - iconSize - 4) * reduction
+    }
+
     /// Подпись кнопки: в сгруппированной кнопке XP и Vista — число окон перед названием.
     func caption(_ look: ButtonLook) -> String {
         look.windows > 1 ? "\(look.windows) \(look.title)" : look.title
@@ -100,8 +105,8 @@ func verticalGradient(_ stops: [(NSColor, CGFloat)], in rect: NSRect, path: NSBe
 // MARK: - Windows 10
 
 struct Win10Skin: Skin {
-    var barHeight: CGFloat { Settings.smallButtons ? 30 : 40 }
-    var buttonWidth: CGFloat { Settings.smallButtons ? 40 : 48 }
+    var barHeight: CGFloat { compactedDimension(Settings.smallButtons ? 30 : 40) }
+    var buttonWidth: CGFloat { compactedDimension(Settings.smallButtons ? 40 : 48) }
     var iconSize: CGFloat { Settings.smallButtons ? 16 : 24 }
     var startWidth: CGFloat { buttonWidth }
     let labelsAlways = false
@@ -202,8 +207,8 @@ struct Win10Skin: Skin {
 // MARK: - Windows XP (Luna, синяя)
 
 struct XPSkin: Skin {
-    let barHeight: CGFloat = 30
-    let buttonWidth: CGFloat = 24
+    var barHeight: CGFloat { compactedDimension(30) }
+    var buttonWidth: CGFloat { compactedDimension(24) }
     let iconSize: CGFloat = 16
     let startWidth: CGFloat = 100
     let labelsAlways = true
@@ -348,8 +353,8 @@ struct XPSkin: Skin {
 // MARK: - Windows Vista (Aero, чёрное стекло)
 
 struct VistaSkin: Skin {
-    let barHeight: CGFloat = 30
-    let buttonWidth: CGFloat = 26
+    var barHeight: CGFloat { compactedDimension(30) }
+    var buttonWidth: CGFloat { compactedDimension(26) }
     let iconSize: CGFloat = 16
     let startWidth: CGFloat = 50
     let labelsAlways = true

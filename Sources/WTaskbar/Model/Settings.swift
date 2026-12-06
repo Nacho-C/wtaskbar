@@ -85,6 +85,15 @@ enum Settings {
         set { store(newValue, "maxButtonWidth") }
     }
 
+    /// Уменьшение горизонтальных интервалов между значками и вертикальных отступов панели.
+    static var taskbarCompactness: Double {
+        get {
+            let value = defaults.object(forKey: "taskbarCompactness") == nil ? 0 : defaults.double(forKey: "taskbarCompactness")
+            return min(max(value, 0), 100)
+        }
+        set { store(min(max(newValue, 0), 100), "taskbarCompactness") }
+    }
+
     static var activeClick: ActiveClick {
         // Как в Windows: повторный щелчок сворачивает окно, остальные окна программы остаются.
         get { choice("activeClick", default: .minimize) }
