@@ -3,7 +3,6 @@ import AppKit
 /// Раскладка панели слева направо: «Пуск», поиск, «Представление задач», программы —
 /// и справа область уведомлений: громкость, раскладка, часы; «Свернуть все окна» — у выбранного края.
 final class TaskbarView: NSView {
-    private static let desktopButtonWidth: CGFloat = 6
     private static let desktopButtonGap: CGFloat = 4
 
     private let screen: NSScreen
@@ -30,6 +29,7 @@ final class TaskbarView: NSView {
 
     /// Главная панель — на экране со строкой меню.
     private var isMain: Bool { screen == NSScreen.screens.first }
+    private var desktopButtonWidth: CGFloat { CGFloat(Settings.desktopButtonWidth) }
 
     private var desktopButtonOnLeft: Bool {
         switch Settings.desktopButtonPosition {
@@ -199,7 +199,7 @@ final class TaskbarView: NSView {
     private func taskArea() -> (x: CGFloat, width: CGFloat) {
         let skin = Theme.skin
         var left: CGFloat = Settings.showDesktopButton && desktopButtonOnLeft
-            ? Self.desktopButtonWidth + Self.desktopButtonGap : 0
+            ? desktopButtonWidth + Self.desktopButtonGap : 0
         if Settings.showStartButton {
             left += skin.startWidth
             if !skin.isModern { left += 4 }
@@ -223,7 +223,7 @@ final class TaskbarView: NSView {
     private var trayLeft: CGFloat {
         var right = bounds.width
         if Settings.showDesktopButton && !desktopButtonOnLeft {
-            right -= Self.desktopButtonWidth + Self.desktopButtonGap
+            right -= desktopButtonWidth + Self.desktopButtonGap
         }
         if Settings.showClock { right -= clockButton.preferredWidth }
         if Settings.showLanguage { right -= Theme.skin.languageWidth }
@@ -242,16 +242,15 @@ final class TaskbarView: NSView {
 
         let desktopOnLeft = desktopButtonOnLeft
         if Settings.showDesktopButton && desktopOnLeft {
-            desktopButton.frame = NSRect(x: x, y: 0, width: Self.desktopButtonWidth, height: h)
-            x += Self.desktopButtonWidth + Self.desktopButtonGap
+            desktopButton.frame = NSRect(x: x, y: 0, width: desktopButtonWidth, height: h)
+            x += desktopButtonWidth + Self.desktopButtonGap
         }
 
         // Справа налево: полоска «Свернуть все», часы, раскладка, громкость.
         var right = bounds.width
         if Settings.showDesktopButton && !desktopOnLeft {
-            desktopButton.frame = NSRect(x: right - Self.desktopButtonWidth, y: 0,
-                                         width: Self.desktopButtonWidth, height: h)
-            right -= Self.desktopButtonWidth + Self.desktopButtonGap
+            desktopButton.frame = NSRect(x: right - desktopButtonWidth, y: 0, width: desktopButtonWidth, height: h)
+            right -= desktopButtonWidth + Self.desktopButtonGap
         }
         if Settings.showClock {
             let clockWidth = clockButton.preferredWidth

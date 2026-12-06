@@ -161,6 +161,22 @@ final class OptionsWindow: NSObject, NSWindowDelegate {
                                      popup(DesktopButtonPosition.allCases, Settings.desktopButtonPosition, \.title) {
                                          Settings.desktopButtonPosition = $0
                                      }))
+        let desktopButtonWidthLabel = NSTextField(labelWithString: "")
+        let desktopButtonWidthSlider = NSSlider(value: Settings.desktopButtonWidth, minValue: 2, maxValue: 20,
+                                                target: nil, action: nil)
+        desktopButtonWidthSlider.numberOfTickMarks = 19
+        desktopButtonWidthSlider.allowsTickMarkValuesOnly = true
+        desktopButtonWidthSlider.widthAnchor.constraint(equalToConstant: 180).isActive = true
+        func showDesktopButtonWidth() {
+            desktopButtonWidthLabel.stringValue = "\(Int(desktopButtonWidthSlider.doubleValue)) pt"
+        }
+        showDesktopButtonWidth()
+        bind(desktopButtonWidthSlider) {
+            Settings.desktopButtonWidth = desktopButtonWidthSlider.doubleValue
+            showDesktopButtonWidth()
+        }
+        stack.addArrangedSubview(row(L.t("Ширина кнопки «Свернуть все окна»:", "Show desktop button width:"),
+                                     desktopButtonWidthSlider, desktopButtonWidthLabel))
 
         stack.addArrangedSubview(header(L.t("Несколько дисплеев", "Multiple displays")))
         stack.addArrangedSubview(checkbox(L.t("Показать панель задач на всех дисплеях", "Show taskbar on all displays"),

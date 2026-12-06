@@ -170,6 +170,14 @@ enum Settings {
         set { store(newValue.rawValue, "desktopButtonPosition") }
     }
 
+    static var desktopButtonWidth: Double {
+        get {
+            let value = defaults.object(forKey: "desktopButtonWidth") == nil ? 6 : defaults.double(forKey: "desktopButtonWidth")
+            return min(max(value, 2), 20)
+        }
+        set { store(min(max(newValue, 2), 20), "desktopButtonWidth") }
+    }
+
     /// Кнопки только окон текущего рабочего стола, как в Windows 10 по умолчанию.
     static var currentDesktopOnly: Bool {
         get { bool("currentDesktopOnly", default: true) }

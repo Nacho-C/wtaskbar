@@ -67,7 +67,7 @@ Right-click the taskbar → **Taskbar settings…**, modeled after the Windows 1
 - middle-click: open a new window (default) / close the window (or the group's windows);
 - search: hidden / icon / box; Task View button, keyboard layout indicator, date, seconds,
   clock, Start button, “show desktop” strip;
-- “Show desktop” strip position: left / right / follow the macOS display layout;
+- “Show desktop” strip position: left / right / follow the macOS display layout; width: 2–20 pt;
 - multiple displays: taskbar on all displays, buttons on all taskbars / main taskbar and the one
   where the window is open / only where the window is open;
 - hide the Dock, start at login, ⌃Esc for Start.
