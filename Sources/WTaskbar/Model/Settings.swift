@@ -89,6 +89,18 @@ enum Settings {
         set { store(newValue, "maxButtonWidth") }
     }
 
+    static var windowLabelFontSize: Double {
+        get {
+            let key = "windowLabelFontSize." + theme.rawValue
+            let defaultSize = theme == .win10 ? 12.0 : 11.0
+            let value = defaults.object(forKey: key) == nil ? defaultSize : defaults.double(forKey: key)
+            return min(max(value, 8), 20)
+        }
+        set {
+            store(min(max(newValue, 8), 20), "windowLabelFontSize." + theme.rawValue)
+        }
+    }
+
     /// Уменьшение горизонтальных интервалов между значками и вертикальных отступов панели.
     static var taskbarCompactness: Double {
         get {

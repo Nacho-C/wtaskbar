@@ -51,6 +51,7 @@ extension Skin {
     var languageWidth: CGFloat { 30 }
     /// Значок в области уведомлений (громкость): в Windows 10 шире, в XP и Vista плотнее.
     var trayIconWidth: CGFloat { isModern ? 32 : 22 }
+    var windowLabelFont: NSFont { Fonts.ui(CGFloat(Settings.windowLabelFontSize)) }
 
     func compactedDimension(_ size: CGFloat) -> CGFloat {
         let reduction = CGFloat(Settings.taskbarCompactness) / 100
@@ -63,7 +64,7 @@ extension Skin {
     }
 
     func drawCaption(_ text: String, in rect: NSRect, color: NSColor, shadow: Bool) {
-        var attrs: [NSAttributedString.Key: Any] = [.font: font, .foregroundColor: color]
+        var attrs: [NSAttributedString.Key: Any] = [.font: windowLabelFont, .foregroundColor: color]
         if shadow {
             let s = NSShadow()
             s.shadowOffset = NSSize(width: 1, height: -1)
@@ -319,7 +320,7 @@ struct XPSkin: Skin {
             tri.fill()
         }
         if textWidth > 10 {
-            let font = look.active ? Fonts.ui(11, weight: .bold) : self.font
+            let font = look.active ? Fonts.ui(CGFloat(Settings.windowLabelFontSize), weight: .bold) : windowLabelFont
             var attrs: [NSAttributedString.Key: Any] = [.font: font, .foregroundColor: NSColor.white]
             let shadow = NSShadow()
             shadow.shadowOffset = NSSize(width: 1, height: -1)

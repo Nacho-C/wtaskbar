@@ -128,6 +128,20 @@ final class OptionsWindow: NSObject, NSWindowDelegate {
         let widthRow = row(L.t("Ширина кнопки с подписью:", "Labeled button width:"), slider, widthLabel)
         self.widthRow = widthRow
         stack.addArrangedSubview(widthRow)
+        let labelFontSizeLabel = NSTextField(labelWithString: "")
+        let labelFontSizeSlider = NSSlider(value: Settings.windowLabelFontSize, minValue: 8, maxValue: 20,
+                                           target: nil, action: nil)
+        labelFontSizeSlider.numberOfTickMarks = 13
+        labelFontSizeSlider.allowsTickMarkValuesOnly = true
+        labelFontSizeSlider.widthAnchor.constraint(equalToConstant: 180).isActive = true
+        func showLabelFontSize() { labelFontSizeLabel.stringValue = "\(Int(labelFontSizeSlider.doubleValue)) pt" }
+        showLabelFontSize()
+        bind(labelFontSizeSlider) {
+            Settings.windowLabelFontSize = labelFontSizeSlider.doubleValue
+            showLabelFontSize()
+        }
+        stack.addArrangedSubview(row(L.t("Размер шрифта подписи окна:", "Window label font size:"),
+                                     labelFontSizeSlider, labelFontSizeLabel))
         stack.addArrangedSubview(checkbox(L.t("Шрифт как в Windows (Tahoma или Segoe UI, если установлен)",
                                               "Windows-style font (Tahoma, or Segoe UI if installed)"),
                                           Settings.windowsFont) { Settings.windowsFont = $0 })
