@@ -155,8 +155,12 @@ final class OptionsWindow: NSObject, NSWindowDelegate {
                                                  Settings.showDate) { Settings.showDate = $0 }))
         stack.addArrangedSubview(checkbox(L.t("Показывать секунды", "Show seconds"),
                                           Settings.showSeconds) { Settings.showSeconds = $0 })
-        stack.addArrangedSubview(checkbox(L.t("Кнопка «Свернуть все окна» у правого края", "“Show desktop” button at the far right"),
+        stack.addArrangedSubview(checkbox(L.t("Показать кнопку «Свернуть все окна»", "Show desktop button"),
                                           Settings.showDesktopButton) { Settings.showDesktopButton = $0 })
+        stack.addArrangedSubview(row(L.t("Расположение кнопки «Свернуть все окна»:", "Show desktop button position:"),
+                                     popup(DesktopButtonPosition.allCases, Settings.desktopButtonPosition, \.title) {
+                                         Settings.desktopButtonPosition = $0
+                                     }))
 
         stack.addArrangedSubview(header(L.t("Несколько дисплеев", "Multiple displays")))
         stack.addArrangedSubview(checkbox(L.t("Показать панель задач на всех дисплеях", "Show taskbar on all displays"),
@@ -332,6 +336,16 @@ extension ButtonsOn {
         case .all: L.t("На всех панелях задач", "All taskbars")
         case .mainAndOpen: L.t("На главной панели и панели, где открыто окно", "Main taskbar and taskbar where window is open")
         case .whereOpen: L.t("На панели, где открыто окно", "Taskbar where window is open")
+        }
+    }
+}
+
+extension DesktopButtonPosition {
+    var title: String {
+        switch self {
+        case .left: L.t("Слева", "Left")
+        case .right: L.t("Справа", "Right")
+        case .displayLayout: L.t("По расположению дисплеев", "Follow display layout")
         }
     }
 }

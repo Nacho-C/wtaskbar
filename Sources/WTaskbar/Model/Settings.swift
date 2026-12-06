@@ -26,6 +26,10 @@ enum ButtonsOn: String, CaseIterable {
     case whereOpen
 }
 
+enum DesktopButtonPosition: String, CaseIterable {
+    case left, right, displayLayout
+}
+
 /// Что делает щелчок по уже активной программе или окну.
 enum ActiveClick: String, CaseIterable {
     case hide, minimize, nothing
@@ -159,6 +163,11 @@ enum Settings {
     static var showDesktopButton: Bool {
         get { bool("showDesktopButton", default: true) }
         set { store(newValue, "showDesktopButton") }
+    }
+
+    static var desktopButtonPosition: DesktopButtonPosition {
+        get { choice("desktopButtonPosition", default: .right) }
+        set { store(newValue.rawValue, "desktopButtonPosition") }
     }
 
     /// Кнопки только окон текущего рабочего стола, как в Windows 10 по умолчанию.

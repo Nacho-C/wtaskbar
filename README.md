@@ -33,7 +33,8 @@ layout indicator, clock with a calendar flyout and the “show desktop” strip.
 - **Start menu** (click or ⌃Esc): alphabetical list of installed apps, type to search, Enter to
   launch, pinned tiles, Documents / Pictures / Settings, lock, sign out, sleep, restart, shut down.
 - **Notification area:** volume control (click for the slider, scroll over the speaker to change volume, right-click to pick the output device), keyboard layout (ENG / РУС, click to switch), clock and date, calendar flyout.
-- **Show desktop** strip at the right edge, **Task View** button opens Mission Control.
+- **Show desktop** strip can be placed at the left or right edge, or follow the macOS display
+  arrangement; **Task View** button opens Mission Control.
 - **Stays still when switching desktops**, like the Dock (uses a private macOS API; can be
   turned off in settings).
 - **Hides in full screen** — full-screen video and apps, like in Windows.
@@ -66,6 +67,7 @@ Right-click the taskbar → **Taskbar settings…**, modeled after the Windows 1
 - middle-click: open a new window (default) / close the window (or the group's windows);
 - search: hidden / icon / box; Task View button, keyboard layout indicator, date, seconds,
   clock, Start button, “show desktop” strip;
+- “Show desktop” strip position: left / right / follow the macOS display layout;
 - multiple displays: taskbar on all displays, buttons on all taskbars / main taskbar and the one
   where the window is open / only where the window is open;
 - hide the Dock, start at login, ⌃Esc for Start.
