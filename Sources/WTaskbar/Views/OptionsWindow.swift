@@ -127,10 +127,14 @@ final class OptionsWindow: NSObject, NSWindowDelegate {
                                             popup(SearchMode.allCases, Settings.search, \.title) { Settings.search = $0 })))
         stack.addArrangedSubview(modern(checkbox(L.t("Показать кнопку «Представление задач»", "Show Task View button"),
                                                  Settings.showTaskView) { Settings.showTaskView = $0 }))
+        stack.addArrangedSubview(checkbox(L.t("Показать кнопку «Пуск»", "Show Start button"),
+                                          Settings.showStartButton) { Settings.showStartButton = $0 })
         stack.addArrangedSubview(checkbox(L.t("Показывать индикатор раскладки клавиатуры", "Show keyboard layout indicator"),
                                           Settings.showLanguage) { Settings.showLanguage = $0 })
         stack.addArrangedSubview(checkbox(L.t("Показывать регулятор громкости", "Show the volume control"),
                                           Settings.showVolume) { Settings.showVolume = $0 })
+        stack.addArrangedSubview(checkbox(L.t("Показывать часы", "Show the clock"),
+                                          Settings.showClock) { Settings.showClock = $0 })
         stack.addArrangedSubview(modern(checkbox(L.t("Показывать дату под часами", "Show the date under the clock"),
                                                  Settings.showDate) { Settings.showDate = $0 }))
         stack.addArrangedSubview(checkbox(L.t("Показывать секунды", "Show seconds"),

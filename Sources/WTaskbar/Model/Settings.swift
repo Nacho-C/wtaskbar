@@ -111,6 +111,11 @@ enum Settings {
         set { store(newValue, "showTaskView") }
     }
 
+    static var showStartButton: Bool {
+        get { bool("showStartButton", default: true) }
+        set { store(newValue, "showStartButton") }
+    }
+
     static var showLanguage: Bool {
         get { bool("showLanguage", default: true) }
         set { store(newValue, "showLanguage") }
@@ -124,6 +129,11 @@ enum Settings {
     static var showDate: Bool {
         get { bool("showDate", default: true) }
         set { store(newValue, "showDate") }
+    }
+
+    static var showClock: Bool {
+        get { bool("showClock", default: true) }
+        set { store(newValue, "showClock") }
     }
 
     static var showSeconds: Bool {
